@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cayitsktqwp2t" path="res://scripts/desert.gd" id="1_wnm7i"]
 [ext_resource type="Texture2D" uid="uid://cetudpnciqiwn" path="res://assests/skyboxes/Panorama/Panorama_Desert_02-2048x1024.png" id="2_4tv1n"]
 [ext_resource type="Script" uid="uid://lnuy4ovb2ean" path="res://scripts/camera_3d.gd" id="3_4tv1n"]
+[ext_resource type="Script" uid="uid://4x1ilcf0wckb" path="res://scenes/camera_pivot.gd" id="4_43ivl"]
 [ext_resource type="PackedScene" uid="uid://bffcxxv0m4tni" path="res://scenes/sandhole.tscn" id="4_rjswm"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jwkm"]
@@ -14,126 +15,19 @@ sky_material = SubResource("PanoramaSkyMaterial_7jwkm")
 [sub_resource type="Environment" id="Environment_7jwkm"]
 background_mode = 2
 sky = SubResource("Sky_bn0o6")
-sky_rotation = Vector3(0, -1.5777776, 0)
-
-[sub_resource type="Animation" id="Animation_4tv1n"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:environment:sky_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, -1.5777776, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_rjswm"]
-resource_name = "world"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:environment:sky_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.16666667, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, -2.268928, 0), Vector3(0, -1.4625859, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_43ivl"]
-_data = {
-&"RESET": SubResource("Animation_4tv1n"),
-&"world": SubResource("Animation_rjswm")
-}
-
-[sub_resource type="Animation" id="Animation_yfq2k"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.6541407, 1.2468586, -0.4118358)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:fov")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [90.83626]
-}
-
-[sub_resource type="Animation" id="Animation_bm1ln"]
-resource_name = "mov"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.03333333, 0.8333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0.6541407, 1.2468586, -0.4118358), Vector3(-1, 1.247, 0.4)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:fov")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 0.76666665),
-"transitions": PackedFloat32Array(1, 0.11265634),
-"update": 0,
-"values": [90.83626, 116.4]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_8jmaj"]
-_data = {
-&"RESET": SubResource("Animation_yfq2k"),
-&"mov": SubResource("Animation_bm1ln")
-}
+sky_rotation = Vector3(0, -2.268928, 0)
 
 [node name="Main node" type="Node3D" unique_id=1532837162]
 script = ExtResource("1_wnm7i")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1826807017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.145203, 235.06137, -1278.4712)
-light_color = Color(0.8193617, 0.49628955, 0.25717363, 1)
-light_energy = 7.202
+transform = Transform3D(-0.81487507, 0.34387183, -0.46661642, -0.14767529, 0.6552867, 0.74080455, 0.56050926, 0.6725708, -0.48319542, -44.145203, 235.06137, 8.708832)
+light_color = Color(0.7129687, 0.5565336, 0.35809812, 1)
+shadow_enabled = true
 sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=811850116]
 environment = SubResource("Environment_7jwkm")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=1045823721]
-libraries/ = SubResource("AnimationLibrary_43ivl")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2067136850]
-transform = Transform3D(0.94841033, 0.136786, 0.28602, -0.26862857, 0.8258537, 0.4957866, -0.16839401, -0.54704225, 0.81999284, 0.6541407, 1.2468586, -0.4118358)
-fov = 90.83626
-script = ExtResource("3_4tv1n")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=2041177867]
-libraries/ = SubResource("AnimationLibrary_8jmaj")
 
 [node name="Sandhole" parent="." unique_id=50432047 instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0766449, -0.32470703, 0.36428547)
@@ -161,3 +55,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9217, -0.32667542, 2.39634
 
 [node name="Sandhole9" parent="." unique_id=1464803817 instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.093808174, -0.4551859, 2.3939767)
+
+[node name="camera pivot" type="Node3D" parent="." unique_id=1478155332]
+transform = Transform3D(0.9952359, 0.093145944, 0.028792754, -0.04211372, 0.67708, -0.7347037, -0.08792947, 0.72999144, 0.677777, 0.038016796, 1.095299, 1.3547258)
+script = ExtResource("4_43ivl")
+
+[node name="Camera3D" type="Camera3D" parent="camera pivot" unique_id=2067136850]
+transform = Transform3D(0.9919104, 0.026530378, 0.12413822, -0.12641518, 0.117479295, 0.98499584, 0.011548515, -0.99272084, 0.1198827, 0.54042894, 2.4237547, 1.5480926)
+fov = 65.03808
+script = ExtResource("3_4tv1n")
