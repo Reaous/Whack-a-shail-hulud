@@ -8,10 +8,12 @@ func _ready() -> void:
 
 func rotation(end,time)->void:
 	var tween = get_tree().create_tween()
-	tween.tween_property(camera_pivot,"rotation_degrees:y",end,time)
+	tween.set_trans(Tween.TRANS_BOUNCE)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(camera_pivot,"rotation_degrees:y",end,time).as_relative()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("move"):
-		rotation(45,0.5)
+		rotation(90,1)
