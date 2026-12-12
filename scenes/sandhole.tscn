@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bffcxxv0m4tni"]
+
+[ext_resource type="Script" uid="uid://iqtew4n4fvh7" path="res://scenes/sandhole.gd" id="1_uelx3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bn0o6"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bn0o6"]
+top_radius = 0.2
+bottom_radius = 0.1487422
+height = 1.2627813
+
+[sub_resource type="Animation" id="Animation_a7wro"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_msdcs"]
+resource_name = "popup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333334, 0.8666667),
+"transitions": PackedFloat32Array(1, 0.15932031),
+"update": 0,
+"values": [Vector3(0, -0.9, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.8333333),
+"transitions": PackedFloat32Array(3.2490098, 3.2490098),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.108210415, 0, 0.32463124)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_56755"]
+_data = {
+&"RESET": SubResource("Animation_a7wro"),
+&"popup": SubResource("Animation_msdcs")
+}
+
+[node name="Sandhole" type="Node3D" unique_id=50432047]
+script = ExtResource("1_uelx3")
+
+[node name="base" type="MeshInstance3D" parent="." unique_id=981357425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9259799, 0)
+mesh = SubResource("BoxMesh_bn0o6")
+
+[node name="wormy" type="Node3D" parent="." unique_id=114529461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wormy" unique_id=1644562061]
+transform = Transform3D(0.9975869, -0.068693236, 0.01009642, 0.069431186, 0.98698324, -0.14506526, -8.805484e-09, 0.14541619, 0.9893707, -0.044177264, 0.059292614, -0.00043533742)
+mesh = SubResource("CylinderMesh_bn0o6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="wormy" unique_id=1492147595]
+libraries/ = SubResource("AnimationLibrary_56755")
