@@ -9,3 +9,13 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_timer_timeout() -> void:
+	var array_of_grids = get_tree().get_nodes_in_group("Grid")
+	var active = array_of_grids.pick_random()
+	print(active.name)
+	active.activate(3)
+
+func _on_timer_2_timeout() -> void:
+	pass

@@ -29,31 +29,31 @@ sky_mode = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=811850116]
 environment = SubResource("Environment_7jwkm")
 
-[node name="Sandhole" parent="." unique_id=50432047 instance=ExtResource("4_rjswm")]
+[node name="Sandhole" parent="." unique_id=50432047 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0766449, -0.32470703, 0.36428547)
 
-[node name="Sandhole2" parent="." unique_id=335198521 instance=ExtResource("4_rjswm")]
+[node name="Sandhole2" parent="." unique_id=335198521 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.077896595, -0.31993306, 1.3758879)
 
-[node name="Sandhole3" parent="." unique_id=1720241641 instance=ExtResource("4_rjswm")]
+[node name="Sandhole3" parent="." unique_id=1720241641 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0798465, -0.44266757, 0.36845064)
 
-[node name="Sandhole4" parent="." unique_id=1974848237 instance=ExtResource("4_rjswm")]
+[node name="Sandhole4" parent="." unique_id=1974848237 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0707397, -0.512341, 1.3724904)
 
-[node name="Sandhole5" parent="." unique_id=1503518958 instance=ExtResource("4_rjswm")]
+[node name="Sandhole5" parent="." unique_id=1503518958 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9750962, -0.64759386, 2.3913038)
 
-[node name="Sandhole6" parent="." unique_id=513932915 instance=ExtResource("4_rjswm")]
+[node name="Sandhole6" parent="." unique_id=513932915 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91407347, -0.51438606, 0.3746966)
 
-[node name="Sandhole7" parent="." unique_id=1710316312 instance=ExtResource("4_rjswm")]
+[node name="Sandhole7" parent="." unique_id=1710316312 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9128208, -0.5096121, 1.3911316)
 
-[node name="Sandhole8" parent="." unique_id=2074034839 instance=ExtResource("4_rjswm")]
+[node name="Sandhole8" parent="." unique_id=2074034839 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9217, -0.32667542, 2.3963442)
 
-[node name="Sandhole9" parent="." unique_id=1464803817 instance=ExtResource("4_rjswm")]
+[node name="Sandhole9" parent="." unique_id=1464803817 groups=["Grid"] instance=ExtResource("4_rjswm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.093808174, -0.4551859, 2.3939767)
 
 [node name="camera pivot" type="Node3D" parent="." unique_id=1478155332]
@@ -64,3 +64,12 @@ script = ExtResource("4_43ivl")
 transform = Transform3D(0.9919104, 0.026530204, 0.12413813, -0.12641495, 0.11747867, 0.984996, 0.011548564, -0.99272096, 0.11988208, 0.5271325, 2.4710622, 1.8546774)
 fov = 44.838398
 script = ExtResource("3_4tv1n")
+
+[node name="Timer" type="Timer" parent="." unique_id=790865380]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=67990219]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

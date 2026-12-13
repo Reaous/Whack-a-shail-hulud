@@ -36,6 +36,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_msdcs"]
 resource_name = "popup"
@@ -64,10 +76,27 @@ tracks/1/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0.108210415, 0, 0.32463124)]
 }
 
+[sub_resource type="Animation" id="Animation_uelx3"]
+resource_name = "smash"
+length = 0.76666665
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(0.12074213, 0.12074213),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.5, 0.4, 3)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_56755"]
 _data = {
 &"RESET": SubResource("Animation_a7wro"),
-&"popup": SubResource("Animation_msdcs")
+&"popup": SubResource("Animation_msdcs"),
+&"smash": SubResource("Animation_uelx3")
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bn0o6"]
