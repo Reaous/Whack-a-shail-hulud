@@ -17,6 +17,12 @@ background_mode = 2
 sky = SubResource("Sky_bn0o6")
 sky_rotation = Vector3(0, -2.268928, 0)
 
+[sub_resource type="LabelSettings" id="LabelSettings_rjswm"]
+font_size = 23
+font_color = Color(0.56129736, 0.7602204, 0.9251809, 1)
+shadow_size = 17
+shadow_color = Color(0, 0, 0, 0.3529412)
+
 [node name="Main node" type="Node3D" unique_id=1532837162]
 script = ExtResource("1_wnm7i")
 
@@ -70,6 +76,21 @@ wait_time = 3.0
 autostart = true
 
 [node name="Timer2" type="Timer" parent="." unique_id=67990219]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=984697574]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1674143361]
+anchors_preset = -1
+anchor_left = 0.113000005
+anchor_top = 0.10300001
+anchor_right = 0.31500003
+anchor_bottom = 0.30400002
+offset_left = -111.17601
+offset_top = -51.744003
+offset_right = 181.11996
+offset_bottom = -48.99202
+text = "The amount of smashed is none.Get to work >:["
+label_settings = SubResource("LabelSettings_rjswm")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
