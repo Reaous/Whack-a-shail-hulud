@@ -14,6 +14,10 @@ config/name="Whack-a-Shai-Hulud"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://bnx0uftkis4gi"
+
 [display]
 
 window/stretch/mode="canvas_items"
