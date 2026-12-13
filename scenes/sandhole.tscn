@@ -70,6 +70,8 @@ _data = {
 &"popup": SubResource("Animation_msdcs")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bn0o6"]
+
 [node name="Sandhole" type="Node3D" unique_id=50432047]
 script = ExtResource("1_uelx3")
 
@@ -86,3 +88,13 @@ mesh = SubResource("CylinderMesh_bn0o6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="wormy" unique_id=1492147595]
 libraries/ = SubResource("AnimationLibrary_56755")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=673527789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16113335, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2013572787]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.13042489, 0)
+shape = SubResource("BoxShape3D_bn0o6")
+
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]
