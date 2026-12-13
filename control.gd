@@ -9,7 +9,7 @@ func _ready() -> void:
 	score.text = "Your score was " +str(Global.last_score) +"\n" + "Your high score was/is : " + str(Global.high_score) + " " + "( WOAH SO HIGH >:3)"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 

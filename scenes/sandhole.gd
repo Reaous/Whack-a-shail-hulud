@@ -17,7 +17,7 @@ func _ready() -> void:
 signal scoreincrease(hit_pos :Vector3)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if body_clickable== true:
 		if grid_activated == true:
 			if Input.is_action_just_pressed("click"):

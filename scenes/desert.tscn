@@ -121,9 +121,10 @@ anchor_top = 0.25300002
 anchor_right = 0.31300002
 anchor_bottom = 0.544
 offset_top = 0.055984497
-offset_right = 0.4239807
-offset_bottom = -157.51202
-text = "Take in melange spice ? (Slow-down powerup)"
+offset_right = -147.57602
+offset_bottom = -134.51202
+text = "Take in melange spice ?
+ (Slow-down powerup)"
 
 [node name="bgmusic" type="AudioStreamPlayer" parent="." unique_id=1126367229]
 stream = ExtResource("6_43ivl")
@@ -132,7 +133,13 @@ autoplay = true
 bus = &"Music"
 parameters/looping = true
 
+[node name="powerup_timer" type="Timer" parent="." unique_id=931181046]
+wait_time = 7.564
+one_shot = true
+ignore_time_scale = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
 [connection signal="timeout" from="CanvasLayer/roundtimer" to="." method="_on_roundtimer_timeout"]
 [connection signal="pressed" from="CanvasLayer/powerup" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="powerup_timer" to="." method="_on_powerup_timer_timeout"]

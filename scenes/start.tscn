@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dqdf0w5ll40up"]
+
+[ext_resource type="Script" uid="uid://b38m4i8ujafm5" path="res://control_start.gd" id="1_jaeev"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u80x2"]
+font_size = 78
+font_color = Color(0.07123137, 0.07123139, 0.07123137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bodal"]
+line_spacing = 6.0
+font_size = 29
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" unique_id=1338307538]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jaeev")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=598677898]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.56678945, 0.64177704, 0.94806236, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=182726292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1440120444]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Titlelabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=415487413]
+layout_mode = 2
+text = "Whack a Shail-Hulud"
+label_settings = SubResource("LabelSettings_u80x2")
+
+[node name="Score" type="Label" parent="CenterContainer/VBoxContainer" unique_id=767620196]
+layout_mode = 2
+text = "The spice must flow.
+Whack all the Shai-hulud.
+Use camera by WASD and mouse to whack."
+label_settings = SubResource("LabelSettings_bodal")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=88038690]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enter the dunes ?"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

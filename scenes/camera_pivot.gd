@@ -20,7 +20,7 @@ func rotation_up(end,time)->void:
 	tween.tween_property(camera_pivot,"rotation_degrees:x",end,time).as_relative()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("right"):
 		rotation_side(90.,1)
 		
