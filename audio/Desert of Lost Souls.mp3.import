@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://biqig0a1nymkg"
+path="res://.godot/imported/Desert of Lost Souls.mp3-e770c6e5888f1b114a20ab587beccded.mp3str"
+
+[deps]
+
+source_file="res://audio/Desert of Lost Souls.mp3"
+dest_files=["res://.godot/imported/Desert of Lost Souls.mp3-e770c6e5888f1b114a20ab587beccded.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

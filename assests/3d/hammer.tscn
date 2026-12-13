@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bdfn70beb2kn2"]
+
+[ext_resource type="PackedScene" uid="uid://cyrg2gcikllne" path="res://assests/3d/scene.gltf" id="1_lv7j3"]
+[ext_resource type="Script" uid="uid://u0xnt8yk4co5" path="res://assests/3d/hammer.gd" id="2_vmy20"]
+
+[node name="Sketchfab_Scene" unique_id=426743672 instance=ExtResource("1_lv7j3")]
+transform = Transform3D(0.71075344, 6.838193e-08, 0, -6.213604e-08, 0.7821981, 0, 0, 0, -0.66327065, 0, 0, 0)
+script = ExtResource("2_vmy20")
+
+[node name="Sketchfab_model" parent="." index="0" unique_id=491598449]
+transform = Transform3D(-0.9946969, 0.10105347, 0.019127741, 0.019195538, -0.00030154863, 0.9998157, 0.10104061, 0.994881, -0.0016398266, -2.1637843, 0.5981009, 0)

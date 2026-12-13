@@ -3,6 +3,7 @@ extends Node3D
 @onready var wormy: Node3D = $wormy
 @onready var animation_player: AnimationPlayer = $wormy/AnimationPlayer
 @onready var body_clickable :bool =false
+@onready var impact: AudioStreamPlayer = $impact
 
 #im 
 var score = 0
@@ -13,17 +14,18 @@ var smashed : bool = false
 func _ready() -> void:
 	pass # Replace with function body.
 
-signal scoreincrease()
+signal scoreincrease(hit_pos :Vector3)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if body_clickable== true:
 		if grid_activated == true:
 			if Input.is_action_just_pressed("click"):
-				scoreincrease.emit()
+				scoreincrease.emit(global_position)
 				smashed = true
 				grid_activated = false
 				animation_player.play("smash")
+				impact.play()
 				await animation_player.animation_finished
 				wormy.hide()
 				animation_player.play("RESET")

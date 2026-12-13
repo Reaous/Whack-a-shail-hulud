@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bffcxxv0m4tni"]
 
 [ext_resource type="Script" uid="uid://iqtew4n4fvh7" path="res://scenes/sandhole.gd" id="1_uelx3"]
+[ext_resource type="AudioStream" uid="uid://bhfpeq16vhp4f" path="res://audio/impact.mp3" id="2_qkiop"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_bn0o6"]
 size = Vector3(1, 2, 1)
@@ -124,6 +125,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16113335, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2013572787]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.13042489, 0)
 shape = SubResource("BoxShape3D_bn0o6")
+
+[node name="impact" type="AudioStreamPlayer" parent="." unique_id=1837785145]
+stream = ExtResource("2_qkiop")
+volume_db = -14.9
+bus = &"sfx"
+parameters/looping = false
 
 [connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
 [connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

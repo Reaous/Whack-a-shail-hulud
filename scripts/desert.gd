@@ -6,25 +6,32 @@ var score = 0
 @onready var timer: Timer = $Timer
 @onready var round_timer: Label = $CanvasLayer/round_timer
 @onready var roundtimer: Timer = $CanvasLayer/roundtimer
-
+@onready var powerup_on :bool = false
+const HAMMER = preload("uid://bdfn70beb2kn2")
+@onready var powerup: Button = $CanvasLayer/powerup
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for griditem in array_of_grids:
 		griditem.scoreincrease.connect(scores)
-
-func scores():
+	powerup.disabled = true
+	
+func scores(hit_pos :Vector3 )->void :
 	score += 1
 	print("SCORES YAY IT WOKRS ", score)
 	score_label.text= "The amount of smashed is " + str(score)
-
-	
+	var ham_grid =HAMMER.instantiate()
+	add_child(ham_grid)
+	ham_grid.global_position =hit_pos
+	if score == 10 or 20 :
+		powerup_on = true
+		powerup.disabled = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	round_timer.text = str(int(ceil(roundtimer.time_left)))
-
+	
 
 
 func _on_timer_timeout() -> void:
@@ -49,3 +56,8 @@ func _on_roundtimer_timeout() -> void:
 	if score > Global.high_score:
 		Global.high_score = score
 	get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+
+
+func _on_button_pressed() -> void:
+	Engine.time_scale = 0.4
+	

@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://ckq840l8xhl3k" path="res://control.gd" id="1_xeevv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bn0o6"]
+font_size = 78
 font_color = Color(0.07123137, 0.07123139, 0.07123137, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7jwkm"]
+line_spacing = 6.0
+font_size = 29
 font_color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" unique_id=791101250]
@@ -24,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.99999505, 0.48639506, 0.4003319, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1591946542]
 layout_mode = 1
@@ -50,6 +54,7 @@ label_settings = SubResource("LabelSettings_7jwkm")
 
 [node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=797991931]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Play again?"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

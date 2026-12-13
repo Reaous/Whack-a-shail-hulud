@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://lnuy4ovb2ean" path="res://scripts/camera_3d.gd" id="3_4tv1n"]
 [ext_resource type="Script" uid="uid://4x1ilcf0wckb" path="res://scenes/camera_pivot.gd" id="4_43ivl"]
 [ext_resource type="PackedScene" uid="uid://bffcxxv0m4tni" path="res://scenes/sandhole.tscn" id="4_rjswm"]
+[ext_resource type="AudioStream" uid="uid://biqig0a1nymkg" path="res://audio/Desert of Lost Souls.mp3" id="6_43ivl"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jwkm"]
 panorama = ExtResource("2_4tv1n")
@@ -24,7 +25,9 @@ shadow_size = 17
 shadow_color = Color(0, 0, 0, 0.3529412)
 
 [sub_resource type="LabelSettings" id="LabelSettings_bn0o6"]
-font_size = 21
+font_size = 33
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Main node" type="Node3D" unique_id=1532837162]
 script = ExtResource("1_wnm7i")
@@ -70,7 +73,7 @@ transform = Transform3D(0.9952359, 0.09314588, 0.028792618, -0.042113718, 0.6770
 script = ExtResource("4_43ivl")
 
 [node name="Camera3D" type="Camera3D" parent="camera pivot" unique_id=2067136850]
-transform = Transform3D(0.9919104, 0.026530204, 0.12413813, -0.12641495, 0.11747867, 0.984996, 0.011548564, -0.99272096, 0.11988208, 0.5271325, 2.4710622, 1.8546774)
+transform = Transform3D(0.9825735, -0.13834429, 0.12413813, -0.105180584, 0.1368174, 0.984996, -0.15325287, -0.98088825, 0.11988202, 0.5271323, 2.4710584, 1.8546736)
 fov = 44.838398
 script = ExtResource("3_4tv1n")
 
@@ -96,7 +99,7 @@ text = "The amount of smashed is none.Get to work >:["
 label_settings = SubResource("LabelSettings_rjswm")
 
 [node name="roundtimer" type="Timer" parent="CanvasLayer" unique_id=827260570]
-wait_time = 11.0
+wait_time = 60.0
 one_shot = true
 autostart = true
 
@@ -112,6 +115,24 @@ offset_right = -0.8079834
 offset_bottom = 9.8880005
 label_settings = SubResource("LabelSettings_bn0o6")
 
+[node name="powerup" type="Button" parent="CanvasLayer" unique_id=1008308857]
+anchors_preset = -1
+anchor_top = 0.25300002
+anchor_right = 0.31300002
+anchor_bottom = 0.544
+offset_top = 0.055984497
+offset_right = 0.4239807
+offset_bottom = -157.51202
+text = "Take in melange spice ? (Slow-down powerup)"
+
+[node name="bgmusic" type="AudioStreamPlayer" parent="." unique_id=1126367229]
+stream = ExtResource("6_43ivl")
+volume_db = -8.425
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
 [connection signal="timeout" from="CanvasLayer/roundtimer" to="." method="_on_roundtimer_timeout"]
+[connection signal="pressed" from="CanvasLayer/powerup" to="." method="_on_button_pressed"]
